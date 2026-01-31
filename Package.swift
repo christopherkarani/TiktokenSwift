@@ -1,28 +1,29 @@
-// swift-tools-version: 5.9
+// swift-tools-version:5.9
 import PackageDescription
 
 let package = Package(
     name: "TiktokenSwift",
     platforms: [
-        .macOS(.v10_15),
-        .iOS(.v13),
-        .tvOS(.v13),
-        .watchOS(.v6)
+        .macOS(.v14),
+        .iOS(.v16),
+        .tvOS(.v16),
+        .watchOS(.v9)
     ],
     products: [
         .library(
             name: "TiktokenSwift",
             targets: ["TiktokenSwift"]),
     ],
+    dependencies: [
+        .package(url: "https://github.com/DePasqualeOrg/swift-tiktoken.git", from: "0.0.1")
+    ],
     targets: [
         .target(
             name: "TiktokenSwift",
-            dependencies: ["TiktokenFFI"],
+            dependencies: [
+                .product(name: "SwiftTiktoken", package: "swift-tiktoken")
+            ],
             path: "Sources/TiktokenSwift"
-        ),
-        .binaryTarget(
-            name: "TiktokenFFI",
-            path: "Sources/TiktokenFFI/TiktokenFFI.xcframework"
         ),
         .testTarget(
             name: "TiktokenSwiftTests",
